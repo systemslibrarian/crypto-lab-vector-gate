@@ -1,0 +1,364 @@
+{
+  "recordedAt": "2026-12-22T17:04:36.678Z",
+  "testFile": "src/challenge/altered-signature.test.ts",
+  "sourceSha256": "62c91d8682be68f5cb6e09cb2fdea1385dc30e4b450360b47e374099894c41f4",
+  "baselineArtifactSha256": "b00026f8f2367715bf563dfcc270573e4a274d973959cd12aea91e02f4db6b68",
+  "restoredArtifactSha256": "b00026f8f2367715bf563dfcc270573e4a274d973959cd12aea91e02f4db6b68",
+  "mutations": [
+    {
+      "name": "any message counts as signed",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "7fec9089b4a67a06eee4e85a26433cdeac46e3dc7ee452f90ebc65050e1dbbb5",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "a handed-out signature counts as new",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "a73896cf840b111656b13c367e0aaea773a71f3f96a6e825cc563057658dabe6",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the verifier \"with the range rule off\" has the rule on",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "e09a3529e1c72dbbf38c223094645fb50432ea3b3f338a984bafb457c358b8e4",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the verifier \"with the range rule on\" has the rule off",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "c004f26bb5a5e2624be6de750e0a0422079c642059dfda760d513c3ce1c81bd5",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the verifier with the rule off checks the first signed message, not the returned one",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "4314731c90874125ca93b734fd2c2dcf2f4f8978b464126fb6f3301f4712bcc8",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the acceptance with the rule off is assumed",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "a2a0ae5657056ebc7f06863c9d151188003f32a3f51855ba92caf604b3040b6c",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the rejection with the rule on is assumed",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "6b84995b3cdec97995d64f77287e6bb000d07a7d366e78598b848636e340b3d2",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the signed message is dropped from the win",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "8a93a40fb3263c535a7fa8364407d624b08ce86d12bb2d935df1d71ea4ef3595",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "new bytes are dropped from the win",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "eaa3452d1b55895aa8833a2db407c6ba7f61f87756a0d295197d1a7de3ad72a9",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the acceptance with the rule off is dropped from the win",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "b335dfe7c4b3f99d8155d775fbf917006f1da8e8fe22193e36c245c10473712e",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the rejection with the rule on is dropped from the win",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "69407aa92d256a747eea53b769d0132788938d818379d567597df544462e884c",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "bytes are compared by length only",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "10a2c7251b7655f708453fef620bbb22e382a5f60b14281cdde25b9753f22687",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "a prefix counts as the same bytes",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "30b1e36cc2fc1bf4f9d78ccb41c158ca57864eac0f1a76df088251a2f2aa5138",
+      "failedTest": "needs a signed message, new bytes, a yes with the range rule off and a no with it on, each on its own"
+    },
+    {
+      "name": "the game does not use the decision",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "a012092f63eeb5dfca0ccf1687829eb160c64df31cf3ad00bf3d4ef7e5076e22",
+      "failedTest": "is won in every fresh game by S + L, and never by S + 1 or by the signature it was given"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "410b043c84705fed9f7aae1ed8912d4b25198cc64a9c4d406914e82d040a4c09",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "the private key can be exported",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "1ea81305fc9fee4ee987a1d6f91c95cf973cc46fa08dedb16694544c3fbbd118",
+      "failedTest": "keeps the private key inside the browser, and says what to do when the browser has no Ed25519"
+    },
+    {
+      "name": "a browser without Ed25519 is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "7028bbd90f3ce4fa89daa5444da457084c9b443bc4b4c7dccaf9b8a4afd75459",
+      "failedTest": "keeps the private key inside the browser, and says what to do when the browser has no Ed25519"
+    },
+    {
+      "name": "a payment of 0 coins",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "8987b3adb27493d5c194e4ec1ccbdfa0d39ca3950fee66b1e4bbce989987187a",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "the amount in the message is always the same",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "5683e4458788ad6cbd0e1774b7bba7e60fa29f4e8e295e439d81575690032c97",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "the amount uses one random byte only",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "fbbc576b2beb1b1cfebfacfb1a895944fc7e037d8f386b391a24c8e3e6afb698",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "the user in the message is always the same",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "6580b768078ea6316095f607a094b4f09b6e3cfed6124bc9ea8df57525fb9597",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "info() gives out another key",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "4a1f359b9eff82ded5f4cf53efc2b862109896f78174faa2d7b9545e85d6b9d4",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "info() gives out another message",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "cb80c85c3508ba94a8f5d7427d7866a78fa4ec7a1ef5159b7061364b9dafb7b9",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "info() gives out a fourth value",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "4db291408b76510c92994b29edf4c4e9b2fc70d53e624fa586146a03759f79e5",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "the signature in info() is for another message",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "bfffcc9b0128f3347f3225d703fd7bbff9d2268db7920498d36382bb0faa785e",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "info() accepts any argument",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "e18055bb561689b2b0016e83563306f8ab900ec0dfb112f5049135e0af61b421",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "info() accepts a list with something in it",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "b37b11697c4dc8d2fe8855fca17e36d964f57f5581d8ce8451d7ab4e0e10f03e",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "sign() signs the message from info()",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "717f133427a9931583731c1627e3c25f8a9b2830668486cdd8637a55fc8e4561",
+      "failedTest": "signs as RFC 8032 section 7.1 and OpenSSL do"
+    },
+    {
+      "name": "the message from info() does not count as signed",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "f69186df4513c3ccc2234da7b04b97c9d06ac899dd086c8c721efda1f112bcf0",
+      "failedTest": "is won in every fresh game by S + L, and never by S + 1 or by the signature it was given"
+    },
+    {
+      "name": "the signature from info() does not count as handed out",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "809577499fedf1f44f23d6e4583af300d59d371a56f670c17d9b19b33a0e0030",
+      "failedTest": "is won in every fresh game by S + L, and never by S + 1 or by the signature it was given"
+    },
+    {
+      "name": "a message signed by sign() does not count as signed",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "5885f1bd26a5efc636eb35539f470dbc3365c7d218c29e3e491daef29eb8de6c",
+      "failedTest": "counts every message it signed and every signature it handed out"
+    },
+    {
+      "name": "a signature from sign() does not count as handed out",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "9e2e72c950db4cc0792cadeeda2524ad6af9bbf66dcd297fc73b12be7f3670ec",
+      "failedTest": "counts every message it signed and every signature it handed out"
+    },
+    {
+      "name": "sign() accepts a longer message",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "4461510a37dac3e746e2fd4d76ead14c7e1fbbc265f51f399826328555712f6a",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "sign() accepts text and numbers",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "f98ac029623083060526c7e9dce836d5c51e03270509b598dd3ad0e5c1dcfe41",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "more info() calls",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "6c71c709524679bc9132de445703df1666b5640c9ba5003e88023cd238f998e6",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "more sign() calls",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "95acf10a1b944f2957924e23725ee7a195162a58f39f7c4f90ddb5399be6453e",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "longer messages for sign()",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "eb05710b85a39244087b9c194c51288da8d2ff801701bf2f84058ad6fe2dbe6b",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "the info() limit is not connected",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "0616cd9c6e5997126336b90b763e3faa86db6c34461353b998e76fb28eead8df",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "the sign() limit is not connected",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "2c53a9df464c8aefbfeb4e4f0bc26b0ff07a55124f5d0f9d501b9eb73e43fab5",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "sign() is free",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "08bad8330d45fe12ce48a10343f8f49b4444fb34a99ace57b9907f225fa1d799",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "info() uses the budget",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "1832dc3c6d5dbad9f1c0cdc103d7ebc6b6d30b9eea650e11bd35aba0b6dc4198",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "a signature needs 63 bytes",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "a09608c0d86d64d8e89866d00275f1bc9790eaca1ad1c0c0398fe05e82c88228",
+      "failedTest": "pins the limits and gives out the public key, the message and its signature"
+    },
+    {
+      "name": "a signature of another length is read",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "f80c1f793f52342eb0c4fc37c8d921cbb1a597ee32b889715503141770e46b45",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "an answer with a third value is read",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "9f4428cb76748de3807e78fd5b6c5cb0051984e01aad9a0458c8bd13aa03ab41",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "a message that is not bytes is read",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "9466715eca37aa021c44d5666d6ca21f001075b567cf32c060d23d90b6cffcb4",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "the message and the signature are swapped",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "8f2c9751c25ecdf88a5e7ce15374577ba98b9ede0c6a8655e2196b73d9aacc94",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "a message that was never signed is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "9be0ebd36a114f74208c0be2e63fde6383844a94ab65576884c6bc7152487900",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a handed-out signature is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "7ab8cd0b1589d70fef247cd0e730c19a6798fd3ed9ff160a4cfa45934fbc85f5",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the rejection with the rule off is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "8d5df7643a687b14b980e0827dd17c6a1563a3fa83e5e96e3db1a8abd2e927f9",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the acceptance with the rule on is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "3e83f26069cf49041ca194596b3896c58d8c04dafe7d00b2dd17cc743a061b56",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an R that is not a point is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "22fec01921c1dea03d9ee325617f60cba72f8f0fce71ada6ce2dd3c69e8ef177",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a missing SHA-512 is not named",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "e0423aa3d4e1a3c3155f38bd105d45310e8335ddc7e9a92fe8ac0435f1db717b",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an early stop is called an equation failure",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "f7a225b64acd12e76c6efbc9268b435d18057a8e1d7733ca5cebdd3ae45e4954",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record shows the wrong decision with the rule off",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "3f15ad5e90a5266105d7d9fb05d3e2ed941d5f89a3ba5dff0c3ea4fa6559c0c5",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    },
+    {
+      "name": "the record shows the wrong decision with the rule on",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "6c2449f77766f238373a529546d584692cf34a52064e5b938069e7bcd8c6db7c",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    },
+    {
+      "name": "the record shows the message from info() as the returned one",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "67aa62702651b4ae287685428d5c35e360e637c61a8fdc88378f118fed51959e",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    },
+    {
+      "name": "the record is wrong about the signed message",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "47ae67b6a4e0260e188670455d3154d466e8406cc230ae3284834760c54338ec",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    },
+    {
+      "name": "the record is wrong about new bytes",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "7a5590d98941dd7c98222fe5146332e95508da85f7219cfa5720145e372cba43",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    },
+    {
+      "name": "the record gives the reason of the other verifier",
+      "file": "src/challenge/altered-signature.ts",
+      "artifactSha256": "0369ddaf73b570e971d9f66a4526a837156d250ec58a42873cc1c79158773de2",
+      "failedTest": "records the messages, the returned signature and both decisions"
+    }
+  ],
+  "allKilled": true
+}

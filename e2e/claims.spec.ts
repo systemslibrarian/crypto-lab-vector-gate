@@ -93,7 +93,8 @@ test('changing the predicate retires all earlier computed verdicts until the new
  await page.locator('#repair').check();
  await expect(page.locator('#app')).toHaveAttribute('aria-busy','true');
  await expect(page.locator('#repair-status')).toContainText('Previous results retired');
- await expect(page.locator('[data-verdict]')).toHaveCount(0);
+ // #app: the Challenge panel after <main> carries data-verdict on its own status boxes.
+ await expect(page.locator('#app [data-verdict]')).toHaveCount(0);
  await expect(page.locator('#challenge-equal')).toHaveText('Waiting for computation');
  await expect(page.locator('#equation-equal')).toHaveText('Waiting for computation');
  for(const id of ['#k-canonical','#k-hostile','#left-canonical-live','#s-hostile-live'])

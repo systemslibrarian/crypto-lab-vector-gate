@@ -1,0 +1,26 @@
+[
+  {
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-22",
+    "label": "The Ed25519 specification",
+    "note": "Section 5.1.7 decodes S as an integer in the range 0 ≤ S < L and rejects the signature when that fails. Section 8.4 says that without this check a multiple of L can be added to S and the signature still verifies. Free text: datatracker.ietf.org/doc/html/rfc8032."
+  },
+  {
+    "citation": "K. Chalkias, F. Garillot, V. Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research (SSR 2020), Lecture Notes in Computer Science, pp. 67–90, 2020.",
+    "doi": "10.1007/978-3-030-64357-7_4",
+    "catalogId": "EP2020-1244",
+    "checkedUtc": "2026-12-22",
+    "label": "Ed25519 libraries that disagree",
+    "note": "Looks for gaps between the standards and Ed25519 libraries, including the verification equation and malleability, and runs edge-case test vectors against popular libraries. Free copy: eprint.iacr.org/2020/1244."
+  },
+  {
+    "citation": "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), 77–89, 2012.",
+    "doi": "10.1007/s13389-012-0027-1",
+    "catalogId": "CL22865",
+    "checkedUtc": "2026-12-22",
+    "label": "Where the signatures come from",
+    "note": "Same title and authors as the 2011 paper that RFC 8032 calls the original EdDSA paper. The abstract reports 32-byte public keys, 64-byte signatures and a 2^128 security level. Free copy: eprint.iacr.org/2011/368."
+  }
+]

@@ -4,6 +4,7 @@ import kats from '../fixtures/rfc8032.json';
 import { verify, unhex, hex, toLE, fromLE, L, type Verification } from './crypto/ed25519';
 import { benchMarkup, mountBench } from './bench/ui';
 import { summarizeRfcCases } from './evidence';
+import { mountVectorGateChallenge } from './student-challenge';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const bytes = (label: string, value: string, id = '') => `<div class="byte-field"><span>${label}</span><code ${id ? `id="${id}"` : ''}>${value}</code></div>`;
@@ -55,6 +56,7 @@ app.innerHTML = `
  <p class="cl-hero-desc">Turn off one required check and watch this verifier accept a signature nobody ever signed — then build the family of ${MAX_K} altered signatures yourself, and find out why the five named test vectors never noticed.</p></div>
  <aside class="cl-hero-why" aria-label="Why it matters"><span class="eyebrow">WHY IT MATTERS</span><p>A signature binds a message to a signing key. A verifier that checks the equation and skips one range rule can accept new signature bytes for an already signed message — while all five named RFC vectors still pass. This is signature malleability; it does not sign a new message or identify the person who holds the key.</p></aside>
 </header>
+<aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
 <section class="intro"><h2>Break the verifier, here, now</h2>
  <p class="plain">An Ed25519 signature has two parts: <strong>R</strong> encodes a point on the elliptic curve, and <strong>S</strong> is a number. After decoding the inputs, the verifier checks that the pair fits the message and the key, and that <strong>S</strong> is smaller than a fixed number called <strong>L</strong>. These five positive test vectors do not expose an omitted range check.</p>
@@ -170,8 +172,8 @@ ${benchMarkup()}
  <li><a href="https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program">NIST CAVP</a> and <a href="https://csrc.nist.gov/Projects/cryptographic-algorithm-validation-program/how-to-access-acvts">ACVTS access</a>.</li>
  <li><a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program">NIST CMVP</a> and <a href="https://csrc.nist.gov/pubs/fips/140-3/final">FIPS 140-3</a>.</li></ul>
  <p><a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">Ed25519 Forge</a> owns the ZIP215/cofactor comparison. <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a> and <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a> address generator evidence. <a href="https://systemslibrarian.github.io/crypto-lab-aegis-gate/">AEGIS Gate</a> and <a href="https://systemslibrarian.github.io/crypto-lab-air-stream/">Air Stream</a> expose named vectors. <a href="https://systemslibrarian.github.io/crypto-lab-export-grade/">Export Grade</a> studies a weak construction.</p>
- <p>This lab focuses on the scope of conformance and validation evidence; related fleet exhibits cover different testing and implementation failures. The README records what this lab deliberately does not contain.</p></section>
-<footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>`;
+ <p>This lab focuses on the scope of conformance and validation evidence; related fleet exhibits cover different testing and implementation failures. The README records what this lab deliberately does not contain.</p></section>`;
+/* The Challenge, Further reading and the footer follow <main> in index.html. */
 
 /* Exhibit 07 runs on its own: it does not read the switch above, and nothing
    above reads it. */
@@ -460,4 +462,27 @@ for (const input of document.querySelectorAll<HTMLInputElement>('input[name="pre
     : 'Recorded. That claim reaches beyond these named inputs; this page will come back to it once the hostile case has run.';
   resolvePrediction();
 });
-void run();
+
+/* The Challenge: the student's own attack in Python. It stands after <main>, and it is mounted
+   once, after the first run has drawn the exhibits above it, so that a link to #challenge lands
+   on the panel and not on the place where the panel was before the page grew. */
+function mountChallenge(): void {
+  const challenge = document.querySelector<HTMLElement>('#challenge');
+  if (!challenge) return;
+  mountVectorGateChallenge(challenge);
+
+  // The browser looked for #challenge before the panel was drawn. Earlier Challenge links in the
+  // Crypto Lab catalog used the two other names.
+  const openChallengeLinks = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    } else if (location.hash !== '#challenge') {
+      return;
+    }
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openChallengeLinks();
+  window.addEventListener('hashchange', openChallengeLinks);
+}
+
+void run().finally(mountChallenge);

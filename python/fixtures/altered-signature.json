@@ -1,0 +1,250 @@
+{
+  "source": "Signatures made with the cryptography package (OpenSSL) from a fixed seed; S + j*L, the second nonce and every verdict computed with exact integer arithmetic and hashlib (see computed_with). Published vectors: RFC 8032 section 7.1 TEST 1 to 3, and Wycheproof testvectors_v1/ed25519_test.json at commit 3fa63dd0344abb611f1fb1d77e119938603ea230, tcId 3 and 63 to 70.",
+  "computed_with": "Python 3.13.18, cryptography 50.0.1 on OpenSSL 4.0.2 25 Aug 2026, hashlib. The verdict with the range rule on is OpenSSL's own verify, which rejects S >= L. The verdict with the range rule off is OpenSSL's verify of R with S mod L: [L]B is the zero point, so [S]B = [S mod L]B and the equation holds for S exactly when it holds for S mod L. Not computed with the lab's or the kit's code.",
+  "L": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+  "seed": "7540463cbe83d0e4599302af13441752ddc70ff0b1617b0495d095a78b19d9e3",
+  "public_key": "b32875a1225f3e51e8a40f4294b439bc3a453eab70163f748f091795490ac78c",
+  "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+  "message_text": "Pay 4821 coins to user-412dfeed",
+  "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38dc6faa4d1123a3f9f1f6c298a2108c39b496a6c93da6dfb45e89269ed0b9a008",
+  "other_message": "50617920313720636f696e7320746f20757365722d3431326466656564",
+  "other_signature": "a18ba0aebb266948393680e957a71a5de881476175a435d63ab55cb726cc3e97c57fbb9e0d88a57ae045efee92c29f498f4f34313aa68fa281abc834ce15320a",
+  "largest_multiple": 15,
+  "answers": [
+    {
+      "name": "the genuine signature",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38dc6faa4d1123a3f9f1f6c298a2108c39b496a6c93da6dfb45e89269ed0b9a008",
+      "signed_message": true,
+      "new_signature": false,
+      "range_off_accepts": true,
+      "range_on_rejects": false,
+      "won": false
+    },
+    {
+      "name": "S + L",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38c943a0aa2b86b551c893ba3b810a6b4eb496a6c93da6dfb45e89269ed0b9a018",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": true,
+      "range_on_rejects": true,
+      "won": true
+    },
+    {
+      "name": "S + 15L, the largest multiple that fits",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38bfda11c09cf1b62281274525aeb49c72b596a6c93da6dfb45e89269ed0b9a0f8",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": true,
+      "range_on_rejects": true,
+      "won": true
+    },
+    {
+      "name": "S + 1",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38dd6faa4d1123a3f9f1f6c298a2108c39b496a6c93da6dfb45e89269ed0b9a008",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "S + 2^253",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38dc6faa4d1123a3f9f1f6c298a2108c39b496a6c93da6dfb45e89269ed0b9a028",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "S + p",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38c96faa4d1123a3f9f1f6c298a2108c39b496a6c93da6dfb45e89269ed0b9a088",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "S + L with the highest byte first",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38ec6faa4d1123a3f9f1f6c298a2108c39c975a0a7e09e7c8ab69b89b92daf73f5",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "R with one bit changed, S + L",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "d0ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38c943a0aa2b86b551c893ba3b810a6b4eb496a6c93da6dfb45e89269ed0b9a018",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "S + L for the other message",
+      "message": "50617920313720636f696e7320746f20757365722d3431326466656564",
+      "signature": "d1ab0f6c6862ddce6af1321cc5c5dd4087665f6f7131bd911663d8f5992afd38c943a0aa2b86b551c893ba3b810a6b4eb496a6c93da6dfb45e89269ed0b9a018",
+      "signed_message": false,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "the other message with its own S + L",
+      "message": "50617920313720636f696e7320746f20757365722d3431326466656564",
+      "signature": "a18ba0aebb266948393680e957a71a5de881476175a435d63ab55cb726cc3e97b253b1fb27ebb7d2b6e2e69171bc7e5e8f4f34313aa68fa281abc834ce15321a",
+      "signed_message": false,
+      "new_signature": true,
+      "range_off_accepts": true,
+      "range_on_rejects": true,
+      "won": false
+    },
+    {
+      "name": "a second valid signature with another nonce",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "84ffc836eabbf528f55678c9b9032e60f0dcba130f99bac74818bc2e3cf507c518b8f399fffb6438a2497101ab865b6e56e1490925972168cbef3fe7812b3f05",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": true,
+      "range_on_rejects": false,
+      "won": false
+    },
+    {
+      "name": "64 zero bytes",
+      "message": "506179203438323120636f696e7320746f20757365722d3431326466656564",
+      "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signed_message": true,
+      "new_signature": true,
+      "range_off_accepts": false,
+      "range_on_rejects": true,
+      "won": false
+    }
+  ],
+  "rfc8032": [
+    {
+      "name": "TEST 1",
+      "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+      "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "message": "",
+      "signature": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+    },
+    {
+      "name": "TEST 2",
+      "seed": "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+      "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+      "message": "72",
+      "signature": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+    },
+    {
+      "name": "TEST 3",
+      "seed": "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+      "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+      "message": "af82",
+      "signature": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a"
+    }
+  ],
+  "wycheproof": [
+    {
+      "tcId": 3,
+      "comment": "",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab07a9155711ecfaf7f99f277bad0c6ae7e39d4eef676573336a5c51eb6f946b30d",
+      "result": "valid",
+      "range_off_accepts": true,
+      "range_on_accepts": true
+    },
+    {
+      "tcId": 63,
+      "comment": "the encoded s was replaced by s + L. The scalar is unchanged mod L. Accepted only by verifiers that fail to enforce s < L. See RFC 8032, Section 5.1.7.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab067654bce3832c2d76f8f6f5dafc08d9339d4eef676573336a5c51eb6f946b31d",
+      "result": "invalid",
+      "range_off_accepts": true,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 64,
+      "comment": "the encoded s was replaced by s + 2L. The scalar is unchanged mod L. Accepted only by verifiers that fail to enforce s < L. See RFC 8032, Section 5.1.7.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab05439412b5395d42f462c67008eba6ca839d4eef676573336a5c51eb6f946b32d",
+      "result": "invalid",
+      "range_off_accepts": true,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 65,
+      "comment": "the encoded s was replaced by s + 4L. The scalar is unchanged mod L. Accepted only by verifiers that fail to enforce s < L. See RFC 8032, Section 5.1.7.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab02ee12ce5875bf9dff26556464bae2ad239d4eef676573336a5c51eb6f946b34d",
+      "result": "invalid",
+      "range_off_accepts": true,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 66,
+      "comment": "the encoded s was replaced by s + 8L. The scalar is unchanged mod L. Accepted only by verifiers that fail to enforce s < L. See RFC 8032, Section 5.1.7.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab0e2300459f1e742404cd934d2c595a6253ad4eef676573336a5c51eb6f946b38d",
+      "result": "invalid",
+      "range_off_accepts": true,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 67,
+      "comment": "the encoded s was replaced by s + 2^253. The scalar differs from the valid s mod L, so verification fails even without a range check on s. Accepted only by parsers that silently clear bit 253 of s.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab07a9155711ecfaf7f99f277bad0c6ae7e39d4eef676573336a5c51eb6f946b32d",
+      "result": "invalid",
+      "range_off_accepts": false,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 68,
+      "comment": "the encoded s was replaced by s + 2^254. The scalar differs from the valid s mod L, so verification fails even without a range check on s. Accepted only by parsers that silently clear bit 254 of s.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab07a9155711ecfaf7f99f277bad0c6ae7e39d4eef676573336a5c51eb6f946b34d",
+      "result": "invalid",
+      "range_off_accepts": false,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 69,
+      "comment": "the encoded s was replaced by s + 2^255. The scalar differs from the valid s mod L, so verification fails even without a range check on s. Accepted only by parsers that silently clear bit 255 of s.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab07a9155711ecfaf7f99f277bad0c6ae7e39d4eef676573336a5c51eb6f946b38d",
+      "result": "invalid",
+      "range_off_accepts": false,
+      "range_on_accepts": false
+    },
+    {
+      "tcId": 70,
+      "comment": "the encoded s was replaced by s + p where p is the field prime 2^255 - 19. The scalar differs from the valid s mod L, so verification fails even without a range check on s. Accepted only by verifiers that reduce s mod p instead of checking s < L.",
+      "public_key": "7d4d0e7f6153a69b6242b522abbee685fda4420f8834b108c3bdae369ef549fa",
+      "message": "54657374",
+      "signature": "7c38e026f29e14aabd059a0f2db8b0cd783040609a8be684db12f82a27774ab0679155711ecfaf7f99f277bad0c6ae7e39d4eef676573336a5c51eb6f946b38d",
+      "result": "invalid",
+      "range_off_accepts": false,
+      "range_on_accepts": false
+    }
+  ]
+}

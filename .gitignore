@@ -9,3 +9,4 @@ docs/status.md
 
 
 node_modules
+__pycache__/

@@ -19,6 +19,10 @@ toys whose stored vectors match while one negative test fails. The owner approve
 one: it stays independent of the scalar-range switch, lives outside src/crypto/, calls the one
 verifier and never forks it, and labels every toy as modelled. Do not add any further
 primitive, toy, card or experiment to this lab, in the bench or anywhere else.
+The one exception is the fleet's Python Challenge (src/challenge/, python/), which the owner
+approved for this lab on 2026-12-22 (UTC): students change the signature of a signed message to
+S + L, and the lab's one verifier judges it with the range rule off and on. It adds no primitive,
+calls the one verifier and never forks it, and is not a second centerpiece.
 
 Run npm test, npm run build, npm run test:a11y, and npm run test:mutations.
 Commit reviewed real work before mutation runs. Mutations must always restore the source;

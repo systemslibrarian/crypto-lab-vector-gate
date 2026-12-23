@@ -1,0 +1,131 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for the DOI entries of src/reading.json: title, year, authors and DOI against OpenAlex and the Master Catalog row. Bibliography only; the lab's code, fixtures and claims are unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "Simon Josefsson",
+        "Ilari Liusvaara"
+      ],
+      "year": 2017,
+      "venue": "RFC 8032, RFC Editor",
+      "catalogId": "CL18623",
+      "identityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex.",
+      "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, 2017.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8032"
+    },
+    {
+      "doi": "10.1007/978-3-030-64357-7_4",
+      "title": "Taming the Many EdDSAs",
+      "authors": [
+        "Konstantinos Chalkias",
+        "François Garillot",
+        "Valeria Nikolaenko"
+      ],
+      "year": 2020,
+      "venue": "Security Standardisation Research (SSR 2020), Lecture Notes in Computer Science",
+      "pages": "67-90",
+      "catalogId": "EP2020-1244",
+      "identityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex.",
+      "citation": "K. Chalkias, F. Garillot, V. Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research (SSR 2020), Lecture Notes in Computer Science, pp. 67–90, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-64357-7_4"
+    },
+    {
+      "doi": "10.1007/s13389-012-0027-1",
+      "title": "High-speed high-security signatures",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Niels Duif",
+        "Tanja Lange",
+        "Peter Schwabe",
+        "Bo-Yin Yang"
+      ],
+      "year": 2012,
+      "venue": "Journal of Cryptographic Engineering 2(2)",
+      "pages": "77-89",
+      "catalogId": "CL22865",
+      "identityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex.",
+      "citation": "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), 77–89, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s13389-012-0027-1"
+    },
+    {
+      "doi": "10.1109/SP40001.2021.00042",
+      "title": "The Provable Security of Ed25519: Theory and Practice",
+      "authors": [
+        "Jacqueline Brendel",
+        "Cas Cremers",
+        "Dennis Jackson",
+        "Mang Zhao"
+      ],
+      "year": 2021,
+      "venue": "2021 IEEE Symposium on Security and Privacy (SP)",
+      "pages": "1659-1676",
+      "catalogId": "CL238",
+      "identityStatus": "Title and first author match the Master Catalog row, which lists the IACR ePrint version (2020/823, year 2020) without a DOI; the DOI is the published proceedings version (2021), checked at OpenAlex.",
+      "selectionReason": "Security proofs for the Ed25519 variants, strong unforgeability among them: the property that the S + L signature of Exhibit 02 and the Challenge breaks.",
+      "citation": "J. Brendel, C. Cremers, D. Jackson, M. Zhao. The Provable Security of Ed25519: Theory and Practice. 2021 IEEE Symposium on Security and Privacy (SP), pp. 1659–1676, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP40001.2021.00042"
+    },
+    {
+      "doi": "10.1007/978-3-319-11212-1_18",
+      "title": "Bitcoin Transaction Malleability and MtGox",
+      "authors": [
+        "Christian Decker",
+        "Roger Wattenhofer"
+      ],
+      "year": 2014,
+      "venue": "Computer Security – ESORICS 2014, Lecture Notes in Computer Science",
+      "pages": "313-326",
+      "catalogId": "CL31551",
+      "identityStatus": "Title, year and first author match the Master Catalog row, which lists the arXiv version without a DOI; the DOI is the published proceedings version, checked at OpenAlex. OpenAlex has no abstract for it, so the note keeps to the catalog's summary.",
+      "selectionReason": "Attack paper: signature malleability in a deployed system, the harm the Challenge card names (a signed payment arriving again under a new name).",
+      "citation": "C. Decker, R. Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Lecture Notes in Computer Science, pp. 313–326, 2014.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-11212-1_18"
+    },
+    {
+      "doi": "10.14722/ndss.2019.23430",
+      "title": "Analyzing Semantic Correctness with Symbolic Execution: A Case Study on PKCS#1 v1.5 Signature Verification",
+      "authors": [
+        "Sze Yiu Chau",
+        "Moosa Yahyazadeh",
+        "Omar Chowdhury",
+        "Aniket Kate",
+        "Ninghui Li"
+      ],
+      "year": 2019,
+      "venue": "Network and Distributed System Security Symposium (NDSS 2019)",
+      "catalogId": "CL12574",
+      "identityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex.",
+      "selectionReason": "Attack paper: lenient signature verifiers that accept Bleichenbacher-style forgeries, the failure class of Exhibit 02 in another scheme.",
+      "citation": "S. Y. Chau, M. Yahyazadeh, O. Chowdhury, A. Kate, N. Li. Analyzing Semantic Correctness with Symbolic Execution: A Case Study on PKCS#1 v1.5 Signature Verification. Network and Distributed System Security Symposium (NDSS 2019), 2019.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2019.23430"
+    },
+    {
+      "doi": "10.1109/TR.2018.2847247",
+      "title": "Finding Bugs in Cryptographic Hash Function Implementations",
+      "authors": [
+        "Nicky Mouha",
+        "Mohammad S. Raunak",
+        "D. Richard Kuhn",
+        "Raghu N. Kacker"
+      ],
+      "year": 2018,
+      "venue": "IEEE Transactions on Reliability 67(3)",
+      "pages": "870-884",
+      "catalogId": "CL3175",
+      "identityStatus": "Title, first author and DOI match the Master Catalog row, whose year (2017) is that of the IACR ePrint version 2017/891; OpenAlex gives 2018 for the journal article cited here.",
+      "selectionReason": "Implementation-bug paper: tests built from required properties find bugs that long went unnoticed in reference implementations, the lesson of Exhibit 07's negative-test bench.",
+      "citation": "N. Mouha, M. S. Raunak, D. R. Kuhn, R. N. Kacker. Finding Bugs in Cryptographic Hash Function Implementations. IEEE Transactions on Reliability 67(3), 870–884, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TR.2018.2847247"
+    }
+  ]
+}

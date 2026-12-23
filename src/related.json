@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ed25519-forge",
+    "title": "Ed25519 Forge"
+  },
+  {
+    "id": "kem-trap",
+    "title": "KEM Trap"
+  },
+  {
+    "id": "air-stream",
+    "title": "Air Stream"
+  },
+  {
+    "id": "aegis-gate",
+    "title": "AEGIS Gate"
+  },
+  {
+    "id": "corrupted-oracle",
+    "title": "Corrupted Oracle"
+  },
+  {
+    "id": "drbg-arena",
+    "title": "DRBG Arena"
+  }
+]

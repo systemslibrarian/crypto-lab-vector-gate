@@ -22,5 +22,37 @@
     "checkedUtc": "2026-12-22",
     "label": "Where the signatures come from",
     "note": "Same title and authors as the 2011 paper that RFC 8032 calls the original EdDSA paper. The abstract reports 32-byte public keys, 64-byte signatures and a 2^128 security level. Free copy: eprint.iacr.org/2011/368."
+  },
+  {
+    "citation": "J. Brendel, C. Cremers, D. Jackson, M. Zhao. The Provable Security of Ed25519: Theory and Practice. 2021 IEEE Symposium on Security and Privacy (SP), pp. 1659–1676, 2021.",
+    "doi": "10.1109/SP40001.2021.00042",
+    "catalogId": "CL238",
+    "checkedUtc": "2026-12-23",
+    "label": "Security proofs for the Ed25519 variants",
+    "note": "Gives the first detailed security proofs for the Ed25519 variants, for existential and strong unforgeability among other properties, and notes that side cases and encoding details complicate them. The S + L signature of Exhibit 02 and the Challenge is a new signature on a message that was already signed, which is what strong unforgeability rules out. Free copy: eprint.iacr.org/2020/823."
+  },
+  {
+    "citation": "C. Decker, R. Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Lecture Notes in Computer Science, pp. 313–326, 2014.",
+    "doi": "10.1007/978-3-319-11212-1_18",
+    "catalogId": "CL31551",
+    "checkedUtc": "2026-12-23",
+    "label": "Signature malleability in a deployed system",
+    "note": "Studies transaction malleability in Bitcoin, where a relaying node can alter a transaction's signature so that it still verifies while the transaction ID changes, and uses network traces to assess MtGox's claim that such attacks caused its closure. The Challenge card's warning, that a signed payment can arrive a second time under a new name, is this problem."
+  },
+  {
+    "citation": "S. Y. Chau, M. Yahyazadeh, O. Chowdhury, A. Kate, N. Li. Analyzing Semantic Correctness with Symbolic Execution: A Case Study on PKCS#1 v1.5 Signature Verification. Network and Distributed System Security Symposium (NDSS 2019), 2019.",
+    "doi": "10.14722/ndss.2019.23430",
+    "catalogId": "CL12574",
+    "checkedUtc": "2026-12-23",
+    "label": "Lenient signature verifiers that accept forgeries",
+    "note": "Generates test cases automatically from the input format, finds semantic flaws in 6 of 15 open-source PKCS#1 v1.5 signature verifiers, and shows that 4 of them are open to new variants of Bleichenbacher's low-exponent RSA signature forgery. A different scheme with the failure of Exhibit 02: a verifier that is too lenient accepts signatures it must reject."
+  },
+  {
+    "citation": "N. Mouha, M. S. Raunak, D. R. Kuhn, R. N. Kacker. Finding Bugs in Cryptographic Hash Function Implementations. IEEE Transactions on Reliability 67(3), 870–884, 2018.",
+    "doi": "10.1109/TR.2018.2847247",
+    "catalogId": "CL3175",
+    "checkedUtc": "2026-12-23",
+    "label": "Tests that found long-hidden implementation bugs",
+    "note": "Builds four tests from properties a hash function should have and finds bugs in 41 of the 86 reference implementations submitted to the SHA-3 competition, including a bug in every submitted BLAKE implementation that went undiscovered for seven years and lets a message change without changing the hash value the implementation returns. Exhibit 07's bench makes the same point with toys: a negative test can catch what matching known answers does not. Free copy: eprint.iacr.org/2017/891."
   }
 ]

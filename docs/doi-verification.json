@@ -84,7 +84,7 @@
       "pages": "313-326",
       "catalogId": "CL31551",
       "identityStatus": "Title, year and first author match the Master Catalog row, which lists the arXiv version without a DOI; the DOI is the published proceedings version, checked at OpenAlex. OpenAlex has no abstract for it, so the note keeps to the catalog's summary.",
-      "selectionReason": "Attack paper: signature malleability in a deployed system, the harm the Challenge card names (a signed payment arriving again under a new name).",
+      "selectionReason": "Attack paper: transaction malleability in a deployed payment system, the risk the Challenge card names (a signed payment arriving again under a new name).",
       "citation": "C. Decker, R. Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Lecture Notes in Computer Science, pp. 313–326, 2014.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-11212-1_18"

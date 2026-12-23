@@ -36,8 +36,8 @@
     "doi": "10.1007/978-3-319-11212-1_18",
     "catalogId": "CL31551",
     "checkedUtc": "2026-12-23",
-    "label": "Signature malleability in a deployed system",
-    "note": "Studies transaction malleability in Bitcoin, where a relaying node can alter a transaction's signature so that it still verifies while the transaction ID changes, and uses network traces to assess MtGox's claim that such attacks caused its closure. The Challenge card's warning, that a signed payment can arrive a second time under a new name, is this problem."
+    "label": "Malleability in a deployed payment system",
+    "note": "Studies transaction malleability in Bitcoin and uses traces of the Bitcoin network to assess the explanation proposed for the closure of the MtGox exchange. It treats malleability as a question about a deployed payment system, the risk the Challenge card names: a signed payment arriving a second time under a new name."
   },
   {
     "citation": "S. Y. Chau, M. Yahyazadeh, O. Chowdhury, A. Kate, N. Li. Analyzing Semantic Correctness with Symbolic Execution: A Case Study on PKCS#1 v1.5 Signature Verification. Network and Distributed System Security Symposium (NDSS 2019), 2019.",
@@ -53,6 +53,6 @@
     "catalogId": "CL3175",
     "checkedUtc": "2026-12-23",
     "label": "Tests that found long-hidden implementation bugs",
-    "note": "Builds four tests from properties a hash function should have and finds bugs in 41 of the 86 reference implementations submitted to the SHA-3 competition, including a bug in every submitted BLAKE implementation that went undiscovered for seven years and lets a message change without changing the hash value the implementation returns. Exhibit 07's bench makes the same point with toys: a negative test can catch what matching known answers does not. Free copy: eprint.iacr.org/2017/891."
+    "note": "Builds four tests from properties a hash function should have, finds bugs in 41 of the 86 reference implementations submitted to the SHA-3 competition, and rediscovers a bug in every submitted BLAKE implementation that had gone unnoticed for seven years and lets a message change without changing the hash value the implementation returns. Exhibit 07's bench does the same with toys: one test built from a property the code must have exposes a bug that its stored known answers miss. Free copy: eprint.iacr.org/2017/891."
   }
 ]

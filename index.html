@@ -123,6 +123,10 @@
   })();
 </script>
 
+<!-- The page layout every lab shares: <main> holds the hero, the Challenge callout, the numbered
+     exhibit strip and the exhibits; the Challenge panel follows it, then Further reading, Related demos
+     and the scripture footer. .lab-shell is the one content column they all share. -->
+<div class="lab-shell">
 <main id="app" tabindex="-1"></main>
 <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -157,6 +161,9 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
-<footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+<footer class="scripture-footer">
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

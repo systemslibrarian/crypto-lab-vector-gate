@@ -5,6 +5,7 @@ import { verify, unhex, hex, toLE, fromLE, L, type Verification } from './crypto
 import { benchMarkup, mountBench } from './bench/ui';
 import { summarizeRfcCases } from './evidence';
 import { mountVectorGateChallenge } from './student-challenge';
+import { landOnExhibitHash, mountExhibitStrip } from './exhibit-strip';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const bytes = (label: string, value: string, id = '') => `<div class="byte-field"><span>${label}</span><code ${id ? `id="${id}"` : ''}>${value}</code></div>`;
@@ -57,6 +58,18 @@ app.innerHTML = `
  <aside class="cl-hero-why" aria-label="Why it matters"><span class="eyebrow">WHY IT MATTERS</span><p>A signature binds a message to a signing key. A verifier that checks the equation and skips one range rule can accept new signature bytes for an already signed message — while all five named RFC vectors still pass. This is signature malleability; it does not sign a new message or identify the person who holds the key.</p></aside>
 </header>
 <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+<nav class="exhibit-strip" aria-label="Exhibits">
+ <ol role="list">
+  <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The published tests all pass — either way</a></li>
+  <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> The case those tests never asked about</a></li>
+  <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Why the forgery satisfies the equation</a></li>
+  <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Forge it yourself</a></li>
+  <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Byte surgery</a></li>
+  <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> What Did the Green Result Prove?</a></li>
+  <li><a class="exhibit-strip-item" href="#negative-bench"><span class="exhibit-strip-num" aria-hidden="true">07</span> The negative-test bench</a></li>
+  <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
+ </ol>
+</nav>
 
 <section class="intro"><h2>Break the verifier, here, now</h2>
  <p class="plain">An Ed25519 signature has two parts: <strong>R</strong> encodes a point on the elliptic curve, and <strong>S</strong> is a number. After decoding the inputs, the verifier checks that the pair fits the message and the key, and that <strong>S</strong> is smaller than a fixed number called <strong>L</strong>. These five positive test vectors do not expose an omitted range check.</p>
@@ -72,7 +85,7 @@ app.innerHTML = `
  <p>Then the question the rest of the page answers: five published test vectors pass either way, so what did passing them actually establish?</p>
 </section>
 
-<section class="exhibit" aria-labelledby="kat-heading"><div class="section-label">EXHIBIT 01</div><h2 id="kat-heading">The published tests all pass — either way</h2>
+<section class="exhibit" id="exhibit-1" aria-labelledby="kat-heading"><div class="section-label">EXHIBIT 01</div><h2 id="kat-heading">The published tests all pass — either way</h2>
  <p>These are the five verification examples printed in the Ed25519 specification itself (RFC 8032 §7.1). They pass with the second check on and they pass with it off, which is the first thing worth noticing: a green test suite here is not evidence that the check exists. The longest of them is a 1,023-byte message, long enough to span several hashing blocks.</p>
  <div id="kat-summary" role="status" aria-live="polite">Waiting to run the named RFC vectors.</div><div id="kat-results" class="kat-grid"></div>
  <fieldset><legend>What does this establish?</legend><div class="predictions">
@@ -80,7 +93,7 @@ app.innerHTML = `
  </div></fieldset><p id="prediction-response" role="status" aria-live="polite">Keep your prediction in mind as you test a different input.</p>
 </section>
 
-<section class="exhibit" aria-labelledby="experiment-heading"><div class="section-label">EXHIBIT 02</div><h2 id="experiment-heading">The case those tests never asked about</h2>
+<section class="exhibit" id="exhibit-2" aria-labelledby="experiment-heading"><div class="section-label">EXHIBIT 02</div><h2 id="experiment-heading">The case those tests never asked about</h2>
  <p>Three cases use the same public key. The first uses the genuine signature and message. The second pairs that signature with a message whose first bit has changed — the control, which this verifier must reject. The third returns to the original message with an altered signature: byte for byte it shares the genuine signature's first half, and only its number <strong>S</strong> is different. Watch what the switch above does to the third case.</p>
 
  <p class="verdict-key">Colour here answers one question: <strong>did this verifier do what the specification requires for this case?</strong> Green is yes — including a rejection, when a rejection is what was required. Amber is no.</p>
@@ -95,7 +108,7 @@ app.innerHTML = `
  <p>The canonical bytes were frozen after subtracting L, matched to primary-source tcId 3 in a separate group, and cross-checked with OpenSSL and libsodium.</p></div></details>
 </section>
 
-<section class="exhibit" aria-labelledby="mechanism-heading"><div class="section-label">EXHIBIT 03</div><h2 id="mechanism-heading">Why the forgery satisfies the equation</h2>
+<section class="exhibit" id="exhibit-3" aria-labelledby="mechanism-heading"><div class="section-label">EXHIBIT 03</div><h2 id="mechanism-heading">Why the forgery satisfies the equation</h2>
  <p>Adding <strong>L</strong> to <strong>S</strong> leaves the equation's two sides exactly where they were, so the one check that is still running has nothing to object to. The three panels below show that, in the values this page actually computed: the challenge is unchanged, the equation balances to the same point, and only the separate range rule can tell the two signatures apart.</p>
  <div class="mechanism" role="group" aria-label="Computed signature comparison">
   <article><h3>Same challenge</h3><p>k = SHA-512(R ‖ A ‖ M) mod L</p>
@@ -111,7 +124,7 @@ app.innerHTML = `
  <p>Both modes use the same strict point decoder and the same uncofactored equation, an option permitted by RFC 8032 §5.1.7. The trace computes the equation for inspection even when the range rule independently requires rejection.</p>
 </section>
 
-<section class="exhibit" aria-labelledby="forge-heading"><div class="section-label">EXHIBIT 04</div><h2 id="forge-heading">Forge it yourself — the forgery is not a one-off</h2>
+<section class="exhibit" id="exhibit-4" aria-labelledby="forge-heading"><div class="section-label">EXHIBIT 04</div><h2 id="forge-heading">Forge it yourself — the forgery is not a one-off</h2>
  <p>The pinned forgery added <strong>L</strong> to <strong>S</strong> exactly once, and nothing stops you adding it again. Drag the slider to build more of them. Every one keeps the first half and the message untouched, and every one is re-checked under the switch above.</p>
  <div class="forge-controls">
   <label for="forge-k">Multiples of L added to S</label>
@@ -127,7 +140,7 @@ app.innerHTML = `
  </div></details>
 </section>
 
-<section class="exhibit" aria-labelledby="surgery-heading"><div class="section-label">EXHIBIT 05</div><h2 id="surgery-heading">Byte surgery — not every rejection means the same thing</h2>
+<section class="exhibit" id="exhibit-5" aria-labelledby="surgery-heading"><div class="section-label">EXHIBIT 05</div><h2 id="surgery-heading">Byte surgery — not every rejection means the same thing</h2>
  <p>Change any single byte of the genuine signature and see <em>which</em> rule turned it down. A corrupted first half fails to decode <em>or</em> fails the equation — only about half of all 32-byte strings are valid point encodings, so roughly half of these edits still decode, to a different point, and are turned down by the group equation instead. A corrupted second half fails the equation, and an out-of-range <strong>S</strong> fails the range rule. They are different failures, and this verifier keeps them apart on purpose: one that reported them all as "invalid" would tell you less.</p>
  <div class="surgery-controls">
   <label for="surgery-index">Signature byte (0–63)</label>
@@ -140,7 +153,7 @@ app.innerHTML = `
  <div id="surgery-result" class="case-grid"></div>
 </section>
 
-<section class="exhibit" aria-labelledby="scope-heading"><div class="section-label">EXHIBIT 06</div><h2 id="scope-heading">What Did the Green Result Prove?</h2>
+<section class="exhibit" id="exhibit-6" aria-labelledby="scope-heading"><div class="section-label">EXHIBIT 06</div><h2 id="scope-heading">What Did the Green Result Prove?</h2>
  <p>You have now produced three separate pieces of evidence on this page. Each supports a different kind of claim, and the five kinds below are about different things — they are not a ladder from weak to strong. Put each piece of evidence in its box, then compare with the reference answer.</p>
  <div id="scope-exercise" class="scope-exercise"></div>
  <button id="scope-reveal" type="button">Show the reference answer</button>
@@ -173,7 +186,10 @@ ${benchMarkup()}
  <li><a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program">NIST CMVP</a> and <a href="https://csrc.nist.gov/pubs/fips/140-3/final">FIPS 140-3</a>.</li></ul>
  <p><a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">Ed25519 Forge</a> owns the ZIP215/cofactor comparison. <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a> and <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a> address generator evidence. <a href="https://systemslibrarian.github.io/crypto-lab-aegis-gate/">AEGIS Gate</a> and <a href="https://systemslibrarian.github.io/crypto-lab-air-stream/">Air Stream</a> expose named vectors. <a href="https://systemslibrarian.github.io/crypto-lab-export-grade/">Export Grade</a> studies a weak construction.</p>
  <p>This lab focuses on the scope of conformance and validation evidence; related fleet exhibits cover different testing and implementation failures. The README records what this lab deliberately does not contain.</p></section>`;
-/* The Challenge, Further reading and the footer follow <main> in index.html. */
+/* The Challenge, Further reading, Related demos and the footer follow <main> in index.html. */
+
+/* The numbered strip under the Challenge callout: it marks the exhibit being read. */
+mountExhibitStrip();
 
 /* Exhibit 07 runs on its own: it does not read the switch above, and nothing
    above reads it. */
@@ -485,4 +501,7 @@ function mountChallenge(): void {
   window.addEventListener('hashchange', openChallengeLinks);
 }
 
-void run().finally(mountChallenge);
+void run().finally(() => {
+  mountChallenge();
+  landOnExhibitHash();
+});
